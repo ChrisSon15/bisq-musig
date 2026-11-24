@@ -1,0 +1,166 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="i_3IpaTZLOZdjuxKdY-K">
+    <mxGraphModel dx="1285" dy="1932" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="APvmxIjCFnRDFhlGXt18-1" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Alice&#39;s Funds" vertex="1">
+          <mxGeometry height="105" width="170" x="30" y="412.5" as="geometry" />
+        </mxCell>
+        <mxCell id="APvmxIjCFnRDFhlGXt18-2" parent="APvmxIjCFnRDFhlGXt18-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;" value="&lt;b&gt;Outputs&lt;/b&gt; (P2TR / P2WPKH): trade amount + seller&#39;s security deposit + trade fees" vertex="1">
+          <mxGeometry height="75" width="170" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="APvmxIjCFnRDFhlGXt18-4" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Bob&#39;s Funds" vertex="1">
+          <mxGeometry height="90" width="170" x="30" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="APvmxIjCFnRDFhlGXt18-5" parent="APvmxIjCFnRDFhlGXt18-4" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;" value="&lt;b&gt;Outputs&lt;/b&gt; (P2TR / P2WPKH): buyer&#39;s security deposit" vertex="1">
+          <mxGeometry height="60" width="170" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="APvmxIjCFnRDFhlGXt18-6" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#d5e8d4;strokeColor=#82b366;gradientColor=#97d077;" value="Deposit Tx Alice" vertex="1">
+          <mxGeometry height="180" width="270" x="330" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="APvmxIjCFnRDFhlGXt18-7" parent="APvmxIjCFnRDFhlGXt18-6" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;" value="&lt;div&gt;&lt;b&gt;Output 0:&lt;/b&gt;&lt;/div&gt;&lt;b&gt;Amount&lt;/b&gt; trade amount + security deposit&lt;br&gt;&lt;b&gt;Taproot key spend&lt;/b&gt;: P&#39; = P&lt;sub&gt;a&lt;/sub&gt; + P&lt;sub&gt;b&lt;/sub&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;script spend 0&lt;/b&gt;:&lt;div&gt;&lt;div&gt;&amp;lt;Pubkey Alice&amp;gt;&lt;br&gt;OP_CHECKSIGVERIFY&lt;/div&gt;&lt;div&gt;push &amp;lt;max trade time&amp;gt;&lt;/div&gt;&lt;div&gt;OP_CSV&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="APvmxIjCFnRDFhlGXt18-17" edge="1" parent="1" source="APvmxIjCFnRDFhlGXt18-12" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="APvmxIjCFnRDFhlGXt18-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="APvmxIjCFnRDFhlGXt18-12" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#d5e8d4;strokeColor=#82b366;gradientColor=#97d077;" value="Deposit Tx Bob" vertex="1">
+          <mxGeometry height="170" width="270" x="330" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="APvmxIjCFnRDFhlGXt18-13" parent="APvmxIjCFnRDFhlGXt18-12" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;" value="&lt;div&gt;&lt;b&gt;Output 0:&lt;/b&gt;&lt;/div&gt;&lt;b&gt;Amount&lt;/b&gt;&amp;nbsp;security deposit&lt;br&gt;&lt;b&gt;Taproot key spend&lt;/b&gt;: Q&#39; = Q&lt;sub&gt;a&lt;/sub&gt; + Q&lt;sub&gt;b&lt;/sub&gt;&lt;div&gt;&lt;br&gt;&lt;b&gt;script spend 0&lt;/b&gt;:&lt;div&gt;&lt;div&gt;&amp;lt;Pubkey Bob&amp;gt;&lt;br&gt;OP_CHECKSIGVERIFY&lt;/div&gt;&lt;div&gt;push &amp;lt;max trade time&amp;gt;&lt;/div&gt;&lt;div&gt;OP_CSV&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="140" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="APvmxIjCFnRDFhlGXt18-15" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;labelBackgroundColor=none;" value="&lt;div&gt;&lt;span style=&quot;font-size: 24px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Alice: Seller and Maker&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;font style=&quot;&quot;&gt;&lt;font style=&quot;font-size: 24px;&quot;&gt;Bob: Buyer and Taker&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;P&#39; = MuSig2 aggregate of the key shares P&lt;sub&gt;a&lt;/sub&gt; and P&lt;sub&gt;b&lt;/sub&gt; (p_tik), Q&#39; = aggregate of Q&lt;sub&gt;a&lt;/sub&gt; and Q&lt;sub&gt;b&lt;/sub&gt; (q_tik)&lt;br&gt;an output with key spend P&#39; or Q&#39; is locked by that key, tweaked with its script spend 0 (if any)&lt;br&gt;The security deposit for Alice and Bob need to have the same amount.&lt;br&gt;&lt;/font&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;&quot;&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;change outputs, funding from multiple inputs and trade fee outputs are not shown&lt;/font&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="210" width="560" x="20" y="-280" as="geometry" />
+        </mxCell>
+        <mxCell id="APvmxIjCFnRDFhlGXt18-18" edge="1" parent="1" source="APvmxIjCFnRDFhlGXt18-7" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="APvmxIjCFnRDFhlGXt18-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f0FLYtSrzKUOUKOb2oH1-1" edge="1" parent="1" source="APvmxIjCFnRDFhlGXt18-22" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="APvmxIjCFnRDFhlGXt18-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f0FLYtSrzKUOUKOb2oH1-2" connectable="0" parent="f0FLYtSrzKUOUKOb2oH1-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="nSequence=max trade time" vertex="1">
+          <mxGeometry relative="1" x="-0.1172" y="1" as="geometry">
+            <mxPoint x="-62" y="-24" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KN0F9m0gYVfGxjLvoF-p-1" connectable="0" parent="f0FLYtSrzKUOUKOb2oH1-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="nSequence=max trade time" vertex="1">
+          <mxGeometry relative="1" x="-0.1172" y="1" as="geometry">
+            <mxPoint x="-222" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="APvmxIjCFnRDFhlGXt18-22" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#b0e3e6;strokeColor=#0e8088;" value="ReturnTx Bob" vertex="1">
+          <mxGeometry height="92.5" width="200" x="80" y="177.5" as="geometry" />
+        </mxCell>
+        <mxCell id="APvmxIjCFnRDFhlGXt18-23" parent="APvmxIjCFnRDFhlGXt18-22" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;" value="&lt;div&gt;&lt;b&gt;Output 0:&lt;/b&gt;&lt;/div&gt;&lt;b&gt;Amount&lt;/b&gt;&amp;nbsp;security deposit&lt;br&gt;&lt;b&gt;Taproot key spend&lt;/b&gt;: Pubkey Bob&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="62.5" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-28" edge="1" parent="1" source="lWKHiFU8haNKLkRi1sLr-2" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=classic;exitX=0.002;exitY=0.841;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" target="APvmxIjCFnRDFhlGXt18-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-29" edge="1" parent="1" source="lWKHiFU8haNKLkRi1sLr-2" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=classic;exitX=0.002;exitY=0.212;exitDx=0;exitDy=0;exitPerimeter=0;" target="APvmxIjCFnRDFhlGXt18-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-1" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Warning Tx Alice / Bob" vertex="1">
+          <mxGeometry height="277.5" width="320" x="769.998256" y="-100" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-2" parent="lWKHiFU8haNKLkRi1sLr-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;opacity=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Output 0&lt;/font&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;: &lt;/span&gt;&lt;/b&gt;escrow = buyer payout + seller payout - anchor - mining fee&lt;br&gt;&lt;br&gt;&lt;b&gt;key spend&lt;/b&gt;: &lt;br&gt;S&#39; / T&#39;&amp;nbsp;&lt;br&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;div&gt;&lt;b&gt;script spend 0&lt;/b&gt;: &lt;br&gt;Alice / Bob can claim the whole amount after the claim lock time with script:&lt;br&gt;push pubkey R&lt;br&gt;OP_CHECKSIGVERIFY&lt;br&gt;push &amp;lt;claim lock time&amp;gt;&lt;br&gt;OP_CSV&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="202.5" width="320" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-3" parent="lWKHiFU8haNKLkRi1sLr-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;opacity=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Output 1&lt;/font&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;: &lt;/span&gt;&lt;/b&gt;anchor output 330 sats.&lt;br&gt;&lt;b&gt;key spend&lt;/b&gt;: Pubkey from Alice / Bob" vertex="1">
+          <mxGeometry height="45" width="320" y="232.5" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-5" edge="1" parent="1" source="lWKHiFU8haNKLkRi1sLr-9" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=none;fontColor=default;" target="lWKHiFU8haNKLkRi1sLr-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-6" connectable="0" parent="lWKHiFU8haNKLkRi1sLr-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="MuSig2 key spend&lt;br&gt;no relative lock time" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="31" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-7" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#b0e3e6;strokeColor=#0e8088;" value="SwapTx (Alice)" vertex="1">
+          <mxGeometry height="85" width="320" x="769.998256" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-8" parent="lWKHiFU8haNKLkRi1sLr-7" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;" value="&lt;b&gt;Output 0:&lt;/b&gt; seller payout - mining fee&lt;br&gt;key spend to Alice&#39;s Wallet" vertex="1">
+          <mxGeometry height="55" width="320" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-9" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Redirect Tx&lt;br&gt;Bob / Alice" vertex="1">
+          <mxGeometry height="130" width="260" x="1269.9982559999999" y="-70" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-10" parent="lWKHiFU8haNKLkRi1sLr-9" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Outputs 0 ... n-1:&lt;/font&gt;&lt;/b&gt; key spend outputs to the n burning men." vertex="1">
+          <mxGeometry height="50" width="260" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-11" parent="lWKHiFU8haNKLkRi1sLr-9" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Output n:&lt;/font&gt;&lt;/b&gt; anchor output 330 sats.&lt;br&gt;&lt;b&gt;key spend:&lt;/b&gt; Pubkey of Bob / Alice" vertex="1">
+          <mxGeometry height="50" width="260" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-17" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#b0e3e6;strokeColor=#0e8088;" value="ClaimTx Alice / Bob" vertex="1">
+          <mxGeometry height="85" width="260" x="1269.9982559999999" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-18" parent="lWKHiFU8haNKLkRi1sLr-17" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Output 0:&lt;/font&gt;&lt;/b&gt; escrow - mining fee&lt;br&gt;Alice / Bob sends funds to own wallet" vertex="1">
+          <mxGeometry height="55" width="260" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-19" edge="1" parent="1" source="lWKHiFU8haNKLkRi1sLr-17" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="lWKHiFU8haNKLkRi1sLr-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-20" connectable="0" parent="lWKHiFU8haNKLkRi1sLr-19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="MuSig2 key spend&lt;br&gt;nSequence: claim lock time" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-10" y="22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-21" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#b0e3e6;strokeColor=default;" value="CustomPayoutTx" vertex="1">
+          <mxGeometry height="120" width="320" x="769.998256" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-22" parent="lWKHiFU8haNKLkRi1sLr-21" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Output 0:&lt;/font&gt;&lt;/b&gt; agreed on&amp;nbsp;amount for Bob" vertex="1">
+          <mxGeometry height="30" width="320" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-23" parent="lWKHiFU8haNKLkRi1sLr-21" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;Output 1:&lt;/b&gt; &lt;/font&gt;agreed on amount for Alice" vertex="1">
+          <mxGeometry height="30" width="320" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-24" parent="lWKHiFU8haNKLkRi1sLr-21" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;" value="Alice and Bob each pay half of the mining fee." vertex="1">
+          <mxGeometry height="30" width="320" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-25" connectable="0" parent="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="both inputs:&amp;nbsp;&lt;div&gt;MuSig2 key spends&lt;/div&gt;" vertex="1">
+          <mxGeometry x="720.0019650000002" y="360.00021899999973" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-26" edge="1" parent="1" source="lWKHiFU8haNKLkRi1sLr-22" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.991;entryY=0.787;entryDx=0;entryDy=0;entryPerimeter=0;" target="APvmxIjCFnRDFhlGXt18-13">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="590" y="212.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-27" edge="1" parent="1" source="lWKHiFU8haNKLkRi1sLr-21" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.75;entryDx=0;entryDy=0;exitX=0;exitY=0.75;exitDx=0;exitDy=0;" target="APvmxIjCFnRDFhlGXt18-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-33" edge="1" parent="1" source="lWKHiFU8haNKLkRi1sLr-30" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=classic;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="APvmxIjCFnRDFhlGXt18-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-30" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#b0e3e6;strokeColor=#0e8088;" value="PayoutTx (Bob)" vertex="1">
+          <mxGeometry height="85" width="320" x="770" y="432.5" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-31" parent="lWKHiFU8haNKLkRi1sLr-30" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;" value="&lt;b&gt;Output 0:&lt;/b&gt; seller payout - mining fee&lt;br&gt;key spend to Bob&#39;s Wallet" vertex="1">
+          <mxGeometry height="55" width="320" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-32" edge="1" parent="1" source="lWKHiFU8haNKLkRi1sLr-7" style="edgeStyle=none;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1.007;entryY=0.567;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=classic;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="APvmxIjCFnRDFhlGXt18-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lWKHiFU8haNKLkRi1sLr-34" connectable="0" parent="lWKHiFU8haNKLkRi1sLr-32" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" value="MuSig2 adaptor signature&lt;div&gt;reveals secret key p&lt;sub&gt;a&lt;/sub&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2347" y="-4" as="geometry">
+            <mxPoint x="12" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g6BczLuK0lbriytLMSDD-1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;spacing=5;spacingTop=-20;whiteSpace=wrap;overflow=hidden;rounded=0;" value="&lt;h1&gt;Transactions&amp;nbsp;&lt;/h1&gt;&lt;p&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: rgb(255, 230, 204);&quot;&gt;Preexisting Funds. UTXOs which are owned by the resp. trader&#39;s (external) wallet&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: rgb(213, 232, 212);&quot;&gt;The Deposit transactions are made by the Wallet of the traders, the protocol generated the (MuSig2) address and amounts.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(225, 213, 231); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;These transaction are presigned with MuSig2. They are created and signed when the trade starts (before the DepositTx is signed and broadcast). They need to be signed at the time when both traders are online.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(176, 227, 230);&quot;&gt;These trnasactions are created on demand. Note, that the first round of MuSig2 (NounceSharing) needs happen while initialising the trade. But that round is independent of the transaction being signed.&lt;/span&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="230" width="560" x="30" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="KN0F9m0gYVfGxjLvoF-p-2" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#b0e3e6;strokeColor=#0e8088;" value="ReturnTx Alice" vertex="1">
+          <mxGeometry height="92.5" width="200" x="80.1" y="284.97" as="geometry" />
+        </mxCell>
+        <mxCell id="KN0F9m0gYVfGxjLvoF-p-3" parent="KN0F9m0gYVfGxjLvoF-p-2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;labelBackgroundColor=none;" value="&lt;div&gt;&lt;b&gt;Output 0:&lt;/b&gt;&lt;/div&gt;&lt;b&gt;Amount&lt;/b&gt; trade amount + security deposit&lt;br&gt;&lt;b&gt;Taproot key spend&lt;/b&gt;: Pubkey Alice&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="62.5" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="KN0F9m0gYVfGxjLvoF-p-5" edge="1" parent="1" source="KN0F9m0gYVfGxjLvoF-p-2" style="shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.003;entryY=0.303;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=classic;" target="APvmxIjCFnRDFhlGXt18-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
