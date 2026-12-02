@@ -316,11 +316,14 @@ impl wallet_server::Wallet for WalletImpl {
     type RegisterConfidenceNtfnStream = TracedResultStream<ConfEvent>;
 
     #[instrument(skip_all)]
-    async fn register_confidence_ntfn(&self, request: Request<ConfRequest>) -> Result<Response<Self::RegisterConfidenceNtfnStream>> {
+    async fn register_confidence_ntfn(
+        &self,
+        request: Request<ConfRequest>,
+    ) -> Result<Response<Self::RegisterConfidenceNtfnStream>> {
         handle_request(request, move |request| {
             let txid = request.tx_id.try_proto_into()?;
             let conf_events = self.wallet_service.get_tx_confidence_stream(txid)
-                .map(|o| Ok(o.map(Into::into).unwrap_or_default()))
+                .map(|o| Ok(o.map_or_default(Into::into)))
                 .box_traced();
 
             Ok(conf_events)
