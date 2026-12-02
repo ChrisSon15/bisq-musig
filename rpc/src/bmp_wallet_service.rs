@@ -82,10 +82,6 @@ pub struct WalletNotOpen;
 /// can hold `Arc<dyn BmpWalletService>` and be exercised against a stub in tests. Deliberately
 /// *not* a subtrait of [`crate::wallet::WalletService`]: that trait models the bitcoind-backed
 /// trade wallet, which this user-facing wallet no longer depends on.
-#[expect(
-    clippy::double_must_use,
-    reason = "tonic::async_trait marks generated futures as must-use"
-)]
 #[tonic::async_trait]
 pub trait BmpWalletService {
     /// Whether the wallet is open and, if a chain data source is configured, has completed at
@@ -294,7 +290,7 @@ impl<S: ChainDataSource + Send + Sync + 'static> BMPWalletServiceImpl<S> {
             info!("No chain data source configured; wallet will not sync.");
             // `open_or_create_wallet` flips the ready flag as soon as the wallet is open, since
             // everything that doesn't depend on chain state is available immediately.
-            return Ok(std::future::pending().await);
+            return std::future::pending().await;
         };
 
         info!("Waiting for the wallet to be opened, to perform the initial sync...");
@@ -325,8 +321,7 @@ impl<S: ChainDataSource + Send + Sync + 'static> BMPWalletServiceImpl<S> {
             .lock()
             .await
             .as_ref()
-            .map(|wallet| wallet.full_balance().total())
-            .unwrap_or_default();
+            .map_or_default(|wallet| wallet.full_balance().total());
         info!(wallet_balance_total = %total, "Finished initial sync.");
 
         let mut interval = time::interval(self.poll_period);
