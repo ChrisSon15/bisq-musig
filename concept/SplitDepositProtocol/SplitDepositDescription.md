@@ -6,7 +6,8 @@ This is a change to the  `SingleTransactionProtocol`.
 
 When the `SingleTransactionProtocol` was developed we were facing an environment of high miner fees. Making the
 reduction
-from 4 to 1 transaction a real value proposition. The environment has changed in multiple ways. For more than a year we
+from 4 to 1 transaction was a real value proposition. The environment has changed in multiple ways. For more than a year
+we
 are seeing neglectable low miner fees for transactions. And with uprise of AI security has become paramount.
 
 The `SingleTransactionProtocol` has challenges to make it safe, which come with complexities. The Watchtower problem has
@@ -26,11 +27,12 @@ the protocol to make it inherently much safer and easier.
 
 The proposed changes brings the happy path of the protocol to 4 transactions, but does not need an
 internal wallet in Bisq. And at the end of the trade the funds are again under control of the traders HD wallet. In
-fact, both traders could use even a Hardware wallets.
+fact, both traders could use even a Hardware wallet.
 Both traders can fund the trade by simply making a (normal) transaction to an address. On most Operating systems the
-external wallet could be called directly from the Bisq app, so the user doesn't need to copy&paste the address nor the
+external wallet could be invoked directly from the Bisq app, so the user doesn't need to copy&paste the address nor the
 value. The new protocol change needs (for privacy reasons) a receiving address. That would need to be copied and pasted.
 
+![SplitDepositProtocol.svg](SplitDepositProtocol.svg)
 ## Happy path
 
 Alice is the seller and the maker of the offer, Bob is the buyer and the taker. All three paths start with the two
@@ -45,7 +47,8 @@ deposit transactions.
    key spend, and a script path which lets Alice spend it alone after `max happy trade time`.
 3. **Fiat payment.** When both DepositTxes are confirmed, Bob pays the fiat amount. Then, like in the old protocol, he
    sends an adaptor (partial) signature for SwapTx Alice to Alice.
-4. **SwapTx Alice.** When Alice has received the fiat payment, she uses that signature and publishes SwapTx Alice. It
+4. **SwapTx Alice.** When Alice has received the fiat payment, she uses that signature, adds an adaptor and publishes
+   SwapTx Alice. It
    moves the output of DepositTx Bob to Alice's wallet. Alice receives Bob's security deposit in place of her own.
    This is why both security deposits need to have the same amount.
 5. **PayoutTx Bob.** The signature of SwapTx Alice reveals a secret key of Alice. Bob reads it from the blockchain,
@@ -66,7 +69,7 @@ blockchain.
 
 The happy path must be finished within `max happy trade time`: SwapTx Alice must be confirmed before ReturnTx Bob
 becomes valid, and PayoutTx Bob must be confirmed before ReturnTx Alice becomes valid.
-
+![SplitDepositTree.svg](SplitDepositTree.svg)
 ## Warning path
 
 The warning path is used when both DepositTxes are confirmed, but the trade does not finish normally. For example: Bob
@@ -76,7 +79,7 @@ WarningTx.
 
 The WarningTx is almost the same as in the old protocol:
 
-- Each trader has his own WarningTx. It spends both DepositTx outputs and moves all funds of the trade into one escrow
+- Each trader has his own WarningTx. It spends both DepositTx outputs and moves all funds of the trade into one
   output.
 - The WarningTx and the RedirectTx are presigned with MuSig2. They spend the DepositTx outputs, so they can only be
   signed when both deposit transactions are known. Bob starts the fiat payment only when the presigned transactions
@@ -87,29 +90,29 @@ The WarningTx is almost the same as in the old protocol:
   trade was over. Now the DepositTx outputs do not live long: at the end of the trade they are sent to the wallets
   (with SwapTx Alice and PayoutTx Bob), and after that a WarningTx is not valid anymore.
 
-When a WarningTx is confirmed, its escrow output can be spent in three ways:
+When a WarningTx is confirmed, its output can be spent in three ways:
 
 - **CustomPayoutTx.** If both traders agree on a distribution of the funds, for example after a mediation, they sign a
-  CustomPayoutTx with MuSig2. It spends the escrow output and pays the agreed amounts to the two wallets. There is a
-  CustomPayoutTx Alice for the escrow of WarningTx Alice and a CustomPayoutTx Bob for the escrow of WarningTx Bob.
+  CustomPayoutTx with MuSig2. It spends the output and pays the agreed amounts to the two wallets. There is a
+  CustomPayoutTx Alice for the output of WarningTx Alice and a CustomPayoutTx Bob for the output of WarningTx Bob.
   Only one WarningTx can be confirmed, so only one of them is used.
-- **RedirectTx.** The peer of the trader who published the WarningTx can publish his RedirectTx. It sends the escrow
+- **RedirectTx.** The peer of the trader who published the WarningTx can publish his RedirectTx. It sends the output
   to the burning men, and the arbitrator decides the case. This works as before: the RedirectTx can be sent 1 block
   after the WarningTx is confirmed.
 - **ClaimTx.** If the peer does not answer within the claim lock time, the trader who published the WarningTx takes
-  the whole escrow with his ClaimTx. This works as before.
+  the whole output with his ClaimTx. This works as before.
 
 In the old protocol the CustomPayoutTx spent the DepositTx outputs directly. Now the traders first need to send a
 WarningTx. The purpose is that the time which the traders need to think and talk until they agree does not add to
 `max happy trade time`. So `max happy trade time` only has to cover the happy path and can be kept low.
 
 Nobody is forced to talk about a custom payout. The peer is free to send his RedirectTx at any time, from 1 block after
-the WarningTx on. The traders can talk as long as the escrow output is not spent, at the longest until the claim lock
+the WarningTx on. The traders can talk as long as the output is not spent, at the longest until the claim lock
 time ends.
 
 If neither a CustomPayoutTx nor the RedirectTx is confirmed when the claim lock time ends, the trader who published the
-WarningTx can take the whole escrow with his ClaimTx. So the engine needs a rule: when the claim lock time approaches
-and the escrow output is still not spent, the engine of the peer issues the RedirectTx by itself.
+WarningTx can take the whole output with his ClaimTx. So the engine needs a rule: when the claim lock time approaches
+and the output is still not spent, the engine of the peer issues the RedirectTx by itself.
 
 The WarningTx has a deadline. After `max happy trade time` the peer can take his deposit back with his ReturnTx, and
 then the WarningTx is not valid anymore. So a trader who waits for his peer must publish his WarningTx early enough
@@ -145,14 +148,15 @@ We need this path because we cannot ensure that both DepositTxes will appear onc
 The time delay starts when the DepositTx is confirmed, so the two ReturnTxes become valid at different times. Bob
 deposits first, so normally ReturnTx Bob becomes valid first.
 
-The ReturnTxes make `max happy trade time` a hard limit. The trade must finish (or be in WarningTx) within that time.
+The ReturnTxes make `max happy trade time` a hard limit. The happy path of the trade must have finished, either by
+SwapTx / PayoutTx or with the WarningTx within that time.
 After that there is no penalty anymore: each trader can unilaterally get his own funds back. A ReturnTx is not meant to
-end a running trade. For that the traders have the warning path.
+end a running trade. For that the traders have the warning path. In normal execution the ReturnTx should never happen.
 
 Close to the limit there is a risk for Alice. If SwapTx Alice is still unconfirmed when ReturnTx Bob becomes valid,
 Bob could read the key from the unconfirmed SwapTx Alice, send PayoutTx Bob and also take his security deposit back
 with ReturnTx Bob. For this to happen, the SwapTx would need to be in the mempool and Bob would need to keep it off
-the chain. Pinning SwapTx Alice by Bob is probably impossible, he has no outputs to connect to. Alice avoids the risk
+the chain. Pinning SwapTx Alice by Bob is probably not feasible, he has no outputs to connect to. Alice avoids the risk
 by publishing SwapTx Alice early enough.
 
 ## benefits / disadvantages
@@ -173,7 +177,7 @@ we eliminated the chance of vulnerabilities for our wallet code. Also, the proto
 
 Complexity is reduced, by
 
-- no need for a custom wallet.
+- no need for a custom wallet. Use a for internal Wallet with not extra features or for an external wallet.
 - no need for watchtowers.
 - no collaborative DepositTx Transaction
 - no penaltyTx because at the end of the trade, funds are moved out of the multisigs.
@@ -182,8 +186,7 @@ Complexity is reduced, by
 
 - 4 transactions
 - Since we cannot ensure that both DepositTx will appear onchain, we need the ReturnTxes. So there is a
-  `max happy trade time` as a hard limit. The trade must finish (or be in WarningTx) within that time. Otherwise each
-  trader can unilaterally get his own funds back (see [Return path](#return-path)).
+  `max happy trade time` as a hard limit. (see [Return path](#return-path)).
 - If used with external wallets (as proposed), then even the maker needs to do the DepositTx manually (which was
   automatically before). So if the taker is the buyer as it is for Bob, then when Bob takes the offer, he needs to send
   his `DepositTxBob`, then wait until Alice has send her `DepositTx Alice` and then he can start the fiat transaction.
